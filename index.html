@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cask &amp; Proof — The 100-Point Spirits Rating &amp; Ranking Index</title>
+  <meta name="description" content="Explore critic and community 100-point ratings, tasting notes (Nose, Palate, Finish), and sortable rankings across bourbon, scotch, tequila, mezcal, gin, rum, cognac, and vodka." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a08'/%3E%3Cpath d='M12 5h8l-1 8c0 3 2.5 4.8 2.5 8 0 3.4-2.4 5.2-5.5 5.2S10.5 24.4 10.5 21c0-3.2 2.5-5 2.5-8L12 5Z' fill='none' stroke='%23c9a466' stroke-width='1.8'/%3E%3Cpath d='M11.5 26.5h9' stroke='%23c9a466' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="Cask and Proof Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M12 4h8l-1 8.5c0 3.2 2.5 5 2.5 8.5 0 3.6-2.4 5.5-5.5 5.5S10.5 24.6 10.5 21c0-3.5 2.5-5.3 2.5-8.5L12 4Z" />
+          <path d="M11 26.5h10M12.2 29h7.6" stroke-linecap="round" />
+          <path d="M11.6 19.5c2.2-.8 6.6-.8 8.8 0" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Cask &amp; Proof</span>
+          <span class="brand-sub">Spirits Ledger</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <button class="nav-btn is-active" data-view="cellar" id="nav-cellar">Cellar</button>
+        <button class="nav-btn" data-view="rankings" id="nav-rankings">Rankings</button>
+        <button class="nav-btn" data-view="categories" id="nav-categories">Categories</button>
+        <button class="nav-btn" data-view="shelf" id="nav-shelf">Saved Shelf <span class="nav-count" id="shelf-count">0</span></button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-brass btn-sm" id="open-log-modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="btn-text-label">Log Tasting</span>
+        </button>
+        <button class="icon-btn mobile-nav-toggle" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== VIEW: CELLAR (HOME) ===================== -->
+    <div class="view-panel is-active" id="view-cellar">
+      <section class="hero" aria-label="Featured introduction">
+        <div class="hero-media">
+          <img src="assets/hero.jpg" alt="Cut-crystal Glencairn glass of amber whiskey beside an antique brass jigger and oak barrels" />
+        </div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="eyebrow">The 2026 Tasting Ledger</div>
+            <h1 class="hero-title">The Definitive Index of Fine Spirits</h1>
+            <p class="hero-copy">
+              Independent 100-point critic evaluations paired with live community scores across whiskey, agave, botanical, rum, and brandy expressions — scored transparently on nose, palate, finish, and balance.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-brass" id="hero-explore-btn">Explore Rankings</button>
+              <button class="btn btn-outline" id="hero-rate-btn">Log a Tasting</button>
+            </div>
+            <div class="hero-metrics" id="hero-metrics">
+              <div class="metric-item">
+                <span class="metric-val tabular" id="stat-bottles">18</span>
+                <span class="metric-label">Bottles Indexed</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val tabular" id="stat-categories">10</span>
+                <span class="metric-label">Spirit Families</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val tabular" id="stat-reviews">36</span>
+                <span class="metric-label">Tasting Notes</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val tabular" id="stat-top-score">96.8</span>
+                <span class="metric-label">Highest Rated</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor's Picks / Highest Rated Spotlight -->
+      <section class="section" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Vault Highlights</div>
+              <h2 class="section-title" id="featured-heading">Highest-Scored Pours This Season</h2>
+              <p class="section-desc">Curated leaders across the full spirits ledger based on combined critic and community scores.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="featured-view-all">View Full Ledger &rarr;</button>
+          </div>
+          <div class="featured-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- 100-Point Scoring Rubric Band -->
+      <section class="section rubric-band" id="methodology-section" aria-labelledby="rubric-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Scoring Methodology</div>
+              <h2 class="section-title" id="rubric-heading">The 100-Point Cellar Rubric</h2>
+              <p class="section-desc">Every bottle is evaluated blind and combined using a 50/50 blend of critic panels and verified community tasting entries.</p>
+            </div>
+          </div>
+          <div class="rubric-grid">
+            <div class="rubric-col">
+              <div class="rubric-pts tabular">25 pts</div>
+              <div class="rubric-name">Nose &amp; Aromatics</div>
+              <p class="rubric-desc">Depth, clarity, and integration of primary distillation character, cask influence, and aromatic lift without sharp alcohol burn.</p>
+            </div>
+            <div class="rubric-col">
+              <div class="rubric-pts tabular">35 pts</div>
+              <div class="rubric-name">Palate &amp; Texture</div>
+              <p class="rubric-desc">Mouthfeel viscosity, flavor layering from entry through mid-palate, sweetness-to-spice tension, and genuine structural complexity.</p>
+            </div>
+            <div class="rubric-col">
+              <div class="rubric-pts tabular">25 pts</div>
+              <div class="rubric-name">Finish &amp; Persistence</div>
+              <p class="rubric-desc">Length of lingering flavor, graceful evolution after the swallow, warmth, and cleanliness of tannin, smoke, or botanical decay.</p>
+            </div>
+            <div class="rubric-col">
+              <div class="rubric-pts tabular">15 pts</div>
+              <div class="rubric-name">Balance &amp; Character</div>
+              <p class="rubric-desc">Overall harmony between proof, wood, grain or agave expression, and typicity. Bottles that feel cohesive earn the highest marks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Category Preview on Cellar Home -->
+      <section class="section" aria-labelledby="home-cats-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Browse By Style</div>
+              <h2 class="section-title" id="home-cats-heading">Explore Every Shelf</h2>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="home-cats-all">All Categories &rarr;</button>
+          </div>
+          <div class="category-grid" id="home-category-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== VIEW: RANKINGS ===================== -->
+    <div class="view-panel" id="view-rankings">
+      <section class="section-tight" aria-labelledby="rankings-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Interactive Index</div>
+              <h2 class="section-title" id="rankings-heading">100-Point Spirits Rankings</h2>
+              <p class="section-desc">Filter by category, score tier, or bottle price. Click any spirit to inspect full tasting notes or submit your own score.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="rankings-export-btn">Export JSON</button>
+          </div>
+
+          <div class="category-strip" id="category-filter-strip" role="tablist" aria-label="Filter by spirit category"></div>
+
+          <div class="controls-bar">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" class="control-input" id="search-input" placeholder="Search bottle, distillery, note, or origin…" aria-label="Search spirits" />
+            </div>
+
+            <select class="control-select" id="min-score-select" aria-label="Minimum score">
+              <option value="0">All Scores</option>
+              <option value="88">88+ Noteworthy</option>
+              <option value="91">91+ Exceptional</option>
+              <option value="94">94+ Grand Cru</option>
+            </select>
+
+            <select class="control-select" id="price-filter-select" aria-label="Price range">
+              <option value="all">All Prices</option>
+              <option value="under50">Under $50</option>
+              <option value="50to100">$50 – $100</option>
+              <option value="100to200">$100 – $200</option>
+              <option value="over200">$200+</option>
+            </select>
+
+            <select class="control-select" id="sort-select" aria-label="Sort spirits">
+              <option value="combined">Sort: Combined Score</option>
+              <option value="critic">Sort: Critic Score</option>
+              <option value="community">Sort: Community Score</option>
+              <option value="value">Sort: Value Index</option>
+              <option value="price-asc">Sort: Price Low → High</option>
+              <option value="price-desc">Sort: Price High → Low</option>
+              <option value="name">Sort: Bottle A → Z</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="Display layout">
+              <button id="layout-table-btn" class="is-active" aria-pressed="true">Ledger</button>
+              <button id="layout-grid-btn" aria-pressed="false">Gallery</button>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="results-count">Showing 18 spirits</span>
+            <span id="active-filter-summary">All Spirits · Combined 100-Point Index</span>
+          </div>
+
+          <div id="rankings-container"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== VIEW: CATEGORIES ===================== -->
+    <div class="view-panel" id="view-categories">
+      <section class="section-tight" aria-labelledby="cats-page-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Cellar Atlas</div>
+              <h2 class="section-title" id="cats-page-heading">Spirit Categories</h2>
+              <p class="section-desc">Select a spirit family to jump directly into its ranked leaderboard, average score, and top-rated expressions.</p>
+            </div>
+          </div>
+          <div class="category-grid" id="full-category-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== VIEW: SAVED SHELF ===================== -->
+    <div class="view-panel" id="view-shelf">
+      <section class="section-tight" aria-labelledby="shelf-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Personal Vault</div>
+              <h2 class="section-title" id="shelf-heading">Your Saved Shelf &amp; Tastings</h2>
+              <p class="section-desc">Stored locally in your browser during this prototype preview — ready to connect to a database when you publish.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="shelf-export-btn">Export Shelf</button>
+              <button class="btn btn-ghost btn-sm" id="shelf-reset-btn">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <div class="shelf-stats">
+            <div class="shelf-stat-box">
+              <div class="num-big tabular" id="shelf-stat-saved">0</div>
+              <div class="label">Bookmarked Bottles</div>
+            </div>
+            <div class="shelf-stat-box">
+              <div class="num-big tabular" id="shelf-stat-rated">0</div>
+              <div class="label">Your Logged Tastings</div>
+            </div>
+            <div class="shelf-stat-box">
+              <div class="num-big tabular" id="shelf-stat-avg">—</div>
+              <div class="label">Avg. Personal Score</div>
+            </div>
+          </div>
+
+          <div id="shelf-container"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" style="margin-bottom:8px;">Cask &amp; Proof</div>
+          <p style="margin:0; max-width:380px; line-height:1.6;">
+            An independent speakeasy spirits index built for collectors, bartenders, and curious drinkers. Rate bottles on a transparent 100-point rubric and track your cellar shelf.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><button data-jump="rankings">Full 100-Point Ledger</button></li>
+            <li><button data-jump="categories">Browse Categories</button></li>
+            <li><button data-jump="shelf">Saved Shelf</button></li>
+            <li><button id="footer-log-btn">Log a Tasting</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Prototype &amp; Data</h3>
+          <ul class="footer-links">
+            <li><button id="footer-methodology-btn">100-Point Rubric</button></li>
+            <li><button id="footer-export-btn">Export Cellar JSON</button></li>
+            <li><span style="color:var(--ink-faint);">LocalStorage Preview Mode</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Cask &amp; Proof Spirits Ledger. Design prototype.</span>
+        <span>Enjoy responsibly. Scores shown include curated sample data for previewing rankings.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== DETAIL MODAL ===================== -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close" id="detail-modal-close" aria-label="Close detail view">&times;</button>
+      <div id="detail-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== LOG TASTING / ADD BOTTLE MODAL ===================== -->
+  <div class="modal-backdrop" id="log-modal" role="dialog" aria-modal="true" aria-labelledby="log-modal-title">
+    <div class="modal-dialog modal-narrow">
+      <button class="modal-close" id="log-modal-close" aria-label="Close tasting form">&times;</button>
+      <div class="modal-form-pad">
+        <div class="detail-kicker">Cellar Entry</div>
+        <h2 class="form-section-title" id="log-modal-title" style="font-size:1.9rem; margin-bottom:14px;">Log a Tasting Score</h2>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab is-active" data-mode="rate" id="mode-tab-rate">Rate Existing Bottle</button>
+          <button class="mode-tab" data-mode="new" id="mode-tab-new">Add New Bottle</button>
+        </div>
+
+        <form id="log-tasting-form">
+          <div id="form-existing-wrap" class="form-field full" style="margin-bottom:14px;">
+            <label for="rate-bottle-select">Select Bottle</label>
+            <select id="rate-bottle-select"></select>
+          </div>
+
+          <div id="form-new-wrap" class="form-grid" style="display:none;">
+            <div class="form-field full">
+              <label for="new-name">Bottle Name *</label>
+              <input type="text" id="new-name" placeholder="e.g., Redbreast 12 Year Cask Strength" />
+            </div>
+            <div class="form-field">
+              <label for="new-category">Category *</label>
+              <select id="new-category"></select>
+            </div>
+            <div class="form-field">
+              <label for="new-distillery">Distillery / Producer</label>
+              <input type="text" id="new-distillery" placeholder="e.g., Midleton Distillery" />
+            </div>
+            <div class="form-field">
+              <label for="new-origin">Origin / Region</label>
+              <input type="text" id="new-origin" placeholder="e.g., County Cork, Ireland" />
+            </div>
+            <div class="form-field">
+              <label for="new-age">Age / Vintage</label>
+              <input type="text" id="new-age" placeholder="e.g., 12 Years or NAS" />
+            </div>
+            <div class="form-field">
+              <label for="new-abv">ABV (%)</label>
+              <input type="number" step="0.1" min="15" max="80" id="new-abv" value="46.0" />
+            </div>
+            <div class="form-field">
+              <label for="new-price">MSRP (USD)</label>
+              <input type="number" min="10" max="5000" id="new-price" value="85" />
+            </div>
+          </div>
+
+          <div class="slider-grid">
+            <div class="slider-row">
+              <label for="score-nose">Nose <strong id="val-nose">22 / 25</strong></label>
+              <input type="range" id="score-nose" min="10" max="25" value="22" />
+            </div>
+            <div class="slider-row">
+              <label for="score-palate">Palate <strong id="val-palate">32 / 35</strong></label>
+              <input type="range" id="score-palate" min="15" max="35" value="32" />
+            </div>
+            <div class="slider-row">
+              <label for="score-finish">Finish <strong id="val-finish">22 / 25</strong></label>
+              <input type="range" id="score-finish" min="10" max="25" value="22" />
+            </div>
+            <div class="slider-row">
+              <label for="score-balance">Balance <strong id="val-balance">13 / 15</strong></label>
+              <input type="range" id="score-balance" min="6" max="15" value="13" />
+            </div>
+          </div>
+
+          <div class="live-total-bar">
+            <span>Total Tasting Score</span>
+            <strong class="tabular" id="live-total-score">89 / 100</strong>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="reviewer-name">Your Name / Handle</label>
+              <input type="text" id="reviewer-name" placeholder="e.g., Eleanor V." />
+            </div>
+            <div class="form-field full">
+              <label for="review-notes">Tasting Notes</label>
+              <textarea id="review-notes" placeholder="Describe aromas, palate texture, spice, oak, smoke, and finish length…"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
+            <button type="button" class="btn btn-ghost" id="log-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-brass">Submit Score to Ledger</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
