@@ -1,4 +1,4 @@
-# Cask & Proof — Spirits Rating & Ranking Index
+# Dram & Pour — Tasting Room & Spirits Ranking Guide
 
 A speakeasy cellar spirits rating and ranking web application built with clean HTML, Vanilla CSS, and JavaScript — zero build step required.
 

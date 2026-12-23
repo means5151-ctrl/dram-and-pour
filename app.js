@@ -1,12 +1,12 @@
 /* ==========================================================================
-   CASK & PROOF — Interactive Rating, Ranking & Cellar Engine
+   DRAM & POUR — Interactive Rating, Ranking & Tasting Room Engine
    Persists custom bottles, tasting reviews, and bookmarked shelf in localStorage
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'cask_and_proof_state_v1';
+  const STORAGE_KEY = 'dram_and_pour_state_v1';
 
   const state = {
     spirits: [],
@@ -824,7 +824,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = onlyShelf ? 'cask-and-proof-shelf.json' : 'cask-and-proof-ledger.json';
+    a.download = onlyShelf ? 'dram-and-pour-shelf.json' : 'dram-and-pour-ledger.json';
     document.body.appendChild(a);
     a.click();
     a.remove();

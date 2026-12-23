@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CASK & PROOF — Curated Sample Spirits Catalog (18 Bottles, 10 Categories)
+   DRAM & POUR — Curated Sample Spirits Catalog (18 Bottles, 10 Categories)
    All ratings follow the 100-point rubric:
    Nose (25) + Palate (35) + Finish (25) + Balance (15) = 100
    ========================================================================== */
